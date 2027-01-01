@@ -6,8 +6,7 @@ import requests
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
 GEMINI_URL = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={GEMINI_API_KEY}"
 
-def preguntar_a_gemini except Exception as e:
-        return f"Error de Gemini: {str(e)}"
+def preguntar_a_gemini(texto_usuario):
     headers = {"Content-Type": "application/json"}
     prompt = f"Responde de forma breve, clara, natural y conversacional en español, ideal para ser leído en voz alta por un altavoz inteligente (máximo 2 o 3 oraciones). Pregunta: {texto_usuario}"
     data = {"contents": [{"parts": [{"text": prompt}]}]}
@@ -16,8 +15,8 @@ def preguntar_a_gemini except Exception as e:
         r.raise_for_status()
         respuesta = r.json()["candidates"][0]["content"]["parts"][0]["text"]
         return respuesta.replace("*", "").replace("#", "").strip()
-    except Exception:
-        return "Tuve un problema conectando con Gemini. Inténtalo de nuevo."
+    except Exception as e:
+        return f"Error de Gemini: {str(e)}"
 
 def respuesta_alexa(texto, terminar=False, reprompt="¿Algo más?"):
     return {
